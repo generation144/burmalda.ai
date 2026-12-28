@@ -1,0 +1,47 @@
+name: Burmalda
+options:
+  deploymentTarget:
+    iOS: "17.0"
+packages:
+  StableDiffusion:
+    url: https://github.com/apple-aiml-research/ml-stable-diffusion.git
+    revision: ea2805dc1945be20561c77e5f6d1d9a5a637cda2
+targets:
+  Burmalda:
+    type: application
+    platform: iOS
+    sources:
+      - path: App
+    dependencies:
+      - framework: Vendor/llama.xcframework
+        embed: true
+      - package: StableDiffusion
+        product: StableDiffusion
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: ai.burmalda.mobile
+        PRODUCT_NAME: Burmalda
+        TARGETED_DEVICE_FAMILY: "1"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        SWIFT_VERSION: "5.0"
+        MARKETING_VERSION: "1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: burmalda.ai
+        INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.productivity
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+        INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone: UIInterfaceOrientationPortrait
+        INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription: Сохранять созданные тобой изображения в Фото по кнопке сохранения.
+        ENABLE_USER_SCRIPT_SANDBOXING: YES
+        LD_RUNPATH_SEARCH_PATHS: "$(inherited) @executable_path/Frameworks"
+schemes:
+  Burmalda:
+    build:
+      targets:
+        Burmalda: all
+    run:
+      config: Debug
+    archive:
+      config: Release
+

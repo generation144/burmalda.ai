@@ -1,0 +1,106 @@
+{
+  "chat": [
+    {
+      "path": "Qwen3.5-2B-Q4_K_M.gguf",
+      "url": "https://huggingface.co/unsloth/Qwen3.5-2B-GGUF/resolve/f6d5376be1edb4d416d56da11e5397a961aca8ae/Qwen3.5-2B-Q4_K_M.gguf?download=true",
+      "bytes": 1280835840,
+      "sha256": "aaf42c8b7c3cab2bf3d69c355048d4a0ee9973d48f16c731c0520ee914699223"
+    }
+  ],
+  "studio": [
+    {
+      "path": "TextEncoder.mlmodelc/analytics/coremldata.bin",
+      "url": "https://huggingface.co/apple/coreml-stable-diffusion-2-1-base-palettized/resolve/dca5f2fda9c5143c71aded72bbb4ce39f3c2cc9c/split_einsum_v2/compiled/TextEncoder.mlmodelc/analytics/coremldata.bin?download=true",
+      "bytes": 207,
+      "sha256": "a26bdd792e919ca3412c0685e74ea507a6de835532f0ec58d780c99b0a7a0193"
+    },
+    {
+      "path": "TextEncoder.mlmodelc/coremldata.bin",
+      "url": "https://huggingface.co/apple/coreml-stable-diffusion-2-1-base-palettized/resolve/dca5f2fda9c5143c71aded72bbb4ce39f3c2cc9c/split_einsum_v2/compiled/TextEncoder.mlmodelc/coremldata.bin?download=true",
+      "bytes": 839,
+      "sha256": "2f0484a1a04e023da06787de4140cf215f9ccd67f93d916dc388b846d8607899"
+    },
+    {
+      "path": "TextEncoder.mlmodelc/metadata.json",
+      "url": "https://huggingface.co/apple/coreml-stable-diffusion-2-1-base-palettized/resolve/dca5f2fda9c5143c71aded72bbb4ce39f3c2cc9c/split_einsum_v2/compiled/TextEncoder.mlmodelc/metadata.json?download=true",
+      "bytes": 2792
+    },
+    {
+      "path": "TextEncoder.mlmodelc/model.mil",
+      "url": "https://huggingface.co/apple/coreml-stable-diffusion-2-1-base-palettized/resolve/dca5f2fda9c5143c71aded72bbb4ce39f3c2cc9c/split_einsum_v2/compiled/TextEncoder.mlmodelc/model.mil?download=true",
+      "bytes": 391100
+    },
+    {
+      "path": "TextEncoder.mlmodelc/weights/weight.bin",
+      "url": "https://huggingface.co/apple/coreml-stable-diffusion-2-1-base-palettized/resolve/dca5f2fda9c5143c71aded72bbb4ce39f3c2cc9c/split_einsum_v2/compiled/TextEncoder.mlmodelc/weights/weight.bin?download=true",
+      "bytes": 318860352,
+      "sha256": "3be3ff19e2ed53774d8c4c22f58bb4f9d37a44c2d6d34955e72decef86aa8615"
+    },
+    {
+      "path": "Unet.mlmodelc/analytics/coremldata.bin",
+      "url": "https://huggingface.co/apple/coreml-stable-diffusion-2-1-base-palettized/resolve/dca5f2fda9c5143c71aded72bbb4ce39f3c2cc9c/split_einsum_v2/compiled/Unet.mlmodelc/analytics/coremldata.bin?download=true",
+      "bytes": 207,
+      "sha256": "7432befba40c728344d55ededaedcbeebf04eca023437afb4418e655515c066c"
+    },
+    {
+      "path": "Unet.mlmodelc/coremldata.bin",
+      "url": "https://huggingface.co/apple/coreml-stable-diffusion-2-1-base-palettized/resolve/dca5f2fda9c5143c71aded72bbb4ce39f3c2cc9c/split_einsum_v2/compiled/Unet.mlmodelc/coremldata.bin?download=true",
+      "bytes": 1221,
+      "sha256": "5bc742d03b80b46feaa6f9e2159a5c89acda3ed2c1562f2b4f781bb7bfbce110"
+    },
+    {
+      "path": "Unet.mlmodelc/metadata.json",
+      "url": "https://huggingface.co/apple/coreml-stable-diffusion-2-1-base-palettized/resolve/dca5f2fda9c5143c71aded72bbb4ce39f3c2cc9c/split_einsum_v2/compiled/Unet.mlmodelc/metadata.json?download=true",
+      "bytes": 3728
+    },
+    {
+      "path": "Unet.mlmodelc/model.mil",
+      "url": "https://huggingface.co/apple/coreml-stable-diffusion-2-1-base-palettized/resolve/dca5f2fda9c5143c71aded72bbb4ce39f3c2cc9c/split_einsum_v2/compiled/Unet.mlmodelc/model.mil?download=true",
+      "bytes": 3101782
+    },
+    {
+      "path": "Unet.mlmodelc/weights/weight.bin",
+      "url": "https://huggingface.co/apple/coreml-stable-diffusion-2-1-base-palettized/resolve/dca5f2fda9c5143c71aded72bbb4ce39f3c2cc9c/split_einsum_v2/compiled/Unet.mlmodelc/weights/weight.bin?download=true",
+      "bytes": 649959936,
+      "sha256": "a4bfeb078744274ac2000593ae80522c8e3363bec8a4cf5e35ef93e3f7b14056"
+    },
+    {
+      "path": "VAEDecoder.mlmodelc/analytics/coremldata.bin",
+      "url": "https://huggingface.co/apple/coreml-stable-diffusion-2-1-base-palettized/resolve/dca5f2fda9c5143c71aded72bbb4ce39f3c2cc9c/split_einsum_v2/compiled/VAEDecoder.mlmodelc/analytics/coremldata.bin?download=true",
+      "bytes": 207,
+      "sha256": "682f30dbd27b8c96fae9dd5d7cec36e85812e370cc2a920d9a6cef7a908e29d3"
+    },
+    {
+      "path": "VAEDecoder.mlmodelc/coremldata.bin",
+      "url": "https://huggingface.co/apple/coreml-stable-diffusion-2-1-base-palettized/resolve/dca5f2fda9c5143c71aded72bbb4ce39f3c2cc9c/split_einsum_v2/compiled/VAEDecoder.mlmodelc/coremldata.bin?download=true",
+      "bytes": 769,
+      "sha256": "57555bee9ff5d60c5b6fd48564eac43523d954a2d34101273b8e3fa8f1aee3d0"
+    },
+    {
+      "path": "VAEDecoder.mlmodelc/metadata.json",
+      "url": "https://huggingface.co/apple/coreml-stable-diffusion-2-1-base-palettized/resolve/dca5f2fda9c5143c71aded72bbb4ce39f3c2cc9c/split_einsum_v2/compiled/VAEDecoder.mlmodelc/metadata.json?download=true",
+      "bytes": 2493
+    },
+    {
+      "path": "VAEDecoder.mlmodelc/model.mil",
+      "url": "https://huggingface.co/apple/coreml-stable-diffusion-2-1-base-palettized/resolve/dca5f2fda9c5143c71aded72bbb4ce39f3c2cc9c/split_einsum_v2/compiled/VAEDecoder.mlmodelc/model.mil?download=true",
+      "bytes": 181387
+    },
+    {
+      "path": "VAEDecoder.mlmodelc/weights/weight.bin",
+      "url": "https://huggingface.co/apple/coreml-stable-diffusion-2-1-base-palettized/resolve/dca5f2fda9c5143c71aded72bbb4ce39f3c2cc9c/split_einsum_v2/compiled/VAEDecoder.mlmodelc/weights/weight.bin?download=true",
+      "bytes": 98993280,
+      "sha256": "2caef4ff7a13ebe71592e39aff32a93ad62f54fb9fd8ea68ce9239550c5ed63b"
+    },
+    {
+      "path": "merges.txt",
+      "url": "https://huggingface.co/apple/coreml-stable-diffusion-2-1-base-palettized/resolve/dca5f2fda9c5143c71aded72bbb4ce39f3c2cc9c/split_einsum_v2/compiled/merges.txt?download=true",
+      "bytes": 524657
+    },
+    {
+      "path": "vocab.json",
+      "url": "https://huggingface.co/apple/coreml-stable-diffusion-2-1-base-palettized/resolve/dca5f2fda9c5143c71aded72bbb4ce39f3c2cc9c/split_einsum_v2/compiled/vocab.json?download=true",
+      "bytes": 862328
+    }
+  ]
+}

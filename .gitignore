@@ -1,0 +1,7 @@
+Derived/
+Vendor/
+dist/
+*.xcodeproj/
+App/Assets.xcassets/AppIcon.appiconset/Icon.png
+.DS_Store
+
