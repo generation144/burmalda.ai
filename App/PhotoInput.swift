@@ -9,6 +9,7 @@ struct PhotoInput: View {
     @State private var showFiles = false
     @State private var loading = false
     var body: some View {
+        let pickerTitle = space.sourcePhoto == nil ? "Добавить фото" : "Заменить фото"
         VStack(spacing: 13) {
             if let png = space.sourcePhoto, let photo = UIImage(data: png) {
                 HStack(spacing: 15) {
@@ -39,7 +40,7 @@ struct PhotoInput: View {
             } else {
                 HStack {
                     PhotosPicker(selection: $picked, matching: .images) {
-                        Label(space.sourcePhoto == nil ? "Добавить фото" : "Заменить фото", systemImage: "photo.badge.plus")
+                        Label(pickerTitle, systemImage: "photo.badge.plus")
                     }
                     Spacer()
                     Button { showFiles = true } label: { Label("Файлы", systemImage: "folder") }

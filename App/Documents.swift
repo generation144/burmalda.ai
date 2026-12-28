@@ -37,10 +37,11 @@ struct InputDocument {
                 value = String(data: data, encoding: .utf8) ?? String(data: data, encoding: .windowsCP1251) ?? ""
             }
         }
-        let text = value.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !text.isEmpty else { throw AppProblem("Текст не найден. Для PDF нужен текстовый слой.") }
         guard value.utf8.count <= 500_000 else { throw AppProblem("Слишком много текста. Выбери часть документа.") }
-        var rest = text[...]
+        guard !value.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
+            throw AppProblem("Текст не найден. Для PDF нужен текстовый слой.")
+        }
+        var rest = value[...]
         var parts = [String]()
         while !rest.isEmpty {
             var end = rest.index(rest.startIndex, offsetBy: 1500, limitedBy: rest.endIndex) ?? rest.endIndex
@@ -146,11 +147,7 @@ extension Line {
 }
 
 struct ExportBar: View {
-    @EnvironmentObject var space: Workspace
     let line: Line
-    @State private var document: ExportDocument?
-    @State private var output = OutputFormat.pdf
-    @State private var saving = false
     var body: some View {
         HStack(spacing: 18) {
             if let url = line.generatedURL, FileManager.default.fileExists(atPath: url.path) {
@@ -160,21 +157,37 @@ struct ExportBar: View {
                         .background(Color.lagoon.opacity(0.13), in: Capsule())
                 }
             }
-            Menu {
+            SaveMenu(title: "В Файлы", filename: "burmalda") { line.text }
+        }
+        .font(.footnote.weight(.semibold)).foregroundStyle(Color.lagoon)
+    }
+}
+
+struct SaveMenu: View {
+    @EnvironmentObject var space: Workspace
+    let title: String
+    let filename: String
+    let content: () -> String
+    @State private var document: ExportDocument?
+    @State private var output = OutputFormat.pdf
+    @State private var saving = false
+    var body: some View {
+        Menu {
+            Section(title) {
                 ForEach(OutputFormat.allCases) { choice in
                     Button("Сохранить \(choice.name)") {
                         do {
                             output = choice
-                            document = try ExportDocument(bytes: choice.generate(line.text))
+                            document = try ExportDocument(bytes: choice.generate(content()))
                             saving = true
                         } catch { space.notice = error.localizedDescription }
                     }
                 }
-            } label: { Label("В Файлы", systemImage: "square.and.arrow.down") }
-        }
+            }
+        } label: { Label(title, systemImage: "square.and.arrow.down") }
         .font(.footnote.weight(.semibold)).foregroundStyle(Color.lagoon)
         .fileExporter(isPresented: $saving, document: document, contentType: output.type,
-                      defaultFilename: "burmalda.\(output.rawValue)") { result in
+                      defaultFilename: "\(filename).\(output.rawValue)") { result in
             if case .failure(let error) = result { space.notice = error.localizedDescription }
             document = nil
         }
@@ -190,6 +203,9 @@ struct AttachmentBar: View {
             VStack(alignment: .leading, spacing: 4) {
                 Text(verbatim: file.name).font(.subheadline.bold()).lineLimit(1)
                 Text(verbatim: file.parts[file.page]).font(.caption).lineLimit(1).foregroundStyle(Color.dim)
+                SaveMenu(title: "Сохранить весь текст", filename: (file.name as NSString).deletingPathExtension + "-export") {
+                    file.parts.joined()
+                }
                 if file.parts.count > 1 {
                     Menu {
                         ForEach(file.parts.indices, id: \.self) { i in
