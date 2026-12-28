@@ -10,11 +10,11 @@ enum Pack: String, CaseIterable, Identifiable {
     case chat, studio
     var id: String { rawValue }
     var name: String { self == .chat ? "Qwen3.5 · 2B" : "Stable Diffusion 2.1" }
-    var size: String { self == .chat ? "1,28 ГБ" : "1,07 ГБ" }
+    var size: String { self == .chat ? "1,28 ГБ" : "1,14 ГБ" }
     var icon: String { self == .chat ? "bubble.left.and.text.bubble.right" : "photo.on.rectangle.angled" }
     var info: String {
         self == .chat ? "Диалоги, идеи и перевод описаний для студии." :
-            "Квадратные изображения 512 × 512 по описанию."
+            "Рисунки по описанию и обработка фото в размере 512 × 512."
     }
     var folder: URL {
         URL.applicationSupportDirectory.appending(path: "Models/\(rawValue)", directoryHint: .isDirectory)

@@ -21,13 +21,15 @@ struct Line: Codable, Identifiable {
     var id = UUID()
     let user: Bool
     var text: String
+    var fileLabel: String?
+    var format: OutputFormat?
 }
 
 // A single serial actor owns inference. Each job frees its weights before the next begins.
 actor Engine {
     private static let backend: Void = { llama_backend_init() }()
 
-    func answer(_ lines: [Line], translate: Bool = false,
+    func answer(_ lines: [Line], translate: Bool = false, output: OutputFormat? = nil,
                 stream: @Sendable (String) -> Void) throws -> String {
         _ = Self.backend
         try Task.checkCancellation()
@@ -40,9 +42,13 @@ actor Engine {
         defer { llama_model_free(model) }
         guard let vocab = llama_model_get_vocab(model) else { throw AppProblem("Не найден словарь Qwen.") }
 
-        let system = translate ?
+        var system = translate ?
             "Translate the user's image description into a short English image prompt. Return only the prompt, no quotes or notes, at most 50 words." :
             "Ты burmalda.ai, локальный помощник на iPhone. Отвечай на языке пользователя, по умолчанию по-русски. Пиши понятно и по существу."
+        if let output {
+            system += " Приложение само создаст файл \(output.name) из ответа. Напиши только его готовое содержимое, без вступления, ссылок на загрузку и инструкций по созданию."
+            if output != .md { system += " Используй обычный текст без разметки Markdown." }
+        }
         var messages = Array(lines.suffix(15))
         while messages.first?.user == false { messages.removeFirst() }
         var tokens = [llama_token](repeating: 0, count: 2048)
@@ -116,7 +122,7 @@ actor Engine {
         return result
     }
 
-    func draw(_ text: String, style: Treatment, steps: Int,
+    func draw(_ text: String, style: Treatment, steps: Int, source: Data?, strength: Float,
               progress: @Sendable (String, Double) -> Void) throws -> Data {
         var prompt = text
         if Pack.chat.ready, text.range(of: #"\p{Cyrillic}"#, options: .regularExpression) != nil {
@@ -131,6 +137,13 @@ actor Engine {
                                                    configuration: settings, reduceMemory: true)
         defer { pipeline.unloadResources() }
         var config = PipelineConfiguration(prompt: "\(prompt), \(style.prompt)")
+        if let source {
+            guard let input = UIImage(data: source)?.cgImage, input.width == 512, input.height == 512 else {
+                throw AppProblem("Не получилось открыть фото. Выбери другое изображение.")
+            }
+            config.startingImage = input
+            config.strength = min(0.9, max(0.15, strength))
+        }
         config.negativePrompt = "blurry, distorted, watermark, signature, text, low quality"
         config.seed = UInt32.random(in: 1..<UInt32.max)
         config.stepCount = steps

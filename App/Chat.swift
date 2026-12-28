@@ -3,9 +3,10 @@ import SwiftUI
 struct Chat: View {
     @EnvironmentObject var space: Workspace
     @FocusState private var writing: Bool
+    @State private var pickingFile = false
     private var ready: Bool { space.installed.contains(.chat) }
     private var canSend: Bool {
-        !space.draft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty && space.job == nil
+        !space.draft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty && space.job == nil && !space.readingFile
     }
     var body: some View {
         VStack(spacing: 0) {
@@ -16,7 +17,14 @@ struct Chat: View {
                             intro
                         } else {
                             ForEach(space.current.lines) { line in
-                                Bubble(user: line.user, text: line.text)
+                                VStack(alignment: .leading, spacing: 10) {
+                                    if let label = line.fileLabel {
+                                        Label(label, systemImage: "doc.text").font(.caption)
+                                            .lineLimit(1).foregroundStyle(Color.dim)
+                                    }
+                                    Bubble(user: line.user, text: line.text)
+                                    if !line.user { ExportBar(line: line) }
+                                }
                             }
                             if space.job == .chat {
                                 if space.partial.isEmpty {
@@ -40,13 +48,36 @@ struct Chat: View {
                 .onChange(of: space.current.id) { _, _ in reader.scrollTo("end", anchor: .bottom) }
             }
             if ready {
+                if space.readingFile {
+                    ProgressView("Читаю файл…").font(.footnote)
+                } else if let file = space.attachment {
+                    AttachmentBar(file: file)
+                }
+                if let format = space.preferredFormat {
+                    Button { space.preferredFormat = nil } label: {
+                        Label("Создать \(format.name)", systemImage: "xmark.circle")
+                            .font(.footnote.bold()).foregroundStyle(Color.lagoon).padding(.vertical, 8)
+                    }
+                }
                 if let job = space.job, job != .chat {
                     Text("Дождись завершения текущей задачи").font(.footnote).foregroundStyle(Color.dim)
                 }
                 HStack(alignment: .bottom, spacing: 10) {
+                    Menu {
+                        Button { pickingFile = true } label: {
+                            Label("Прикрепить документ", systemImage: "paperclip")
+                        }
+                        Section("Создать файл из ответа") {
+                            ForEach(OutputFormat.allCases) { type in
+                                Button(type.name) { space.preferredFormat = type; writing = true }
+                            }
+                        }
+                    } label: { Image(systemName: "plus").roundControl() }
+                        .disabled(space.readingFile || space.job == .chat)
+                        .accessibilityLabel("Работа с файлами")
                     TextField("Напиши сообщение", text: $space.draft, axis: .vertical)
                         .focused($writing).lineLimit(1...5)
-                        .padding(.leading, 9).padding(.vertical, 11)
+                        .padding(.vertical, 11)
                     if space.job == .chat {
                         Button { space.stop() } label: {
                             Image(systemName: "stop.fill").foregroundStyle(Color.deep)
@@ -62,6 +93,20 @@ struct Chat: View {
                 }.padding(9).panel(25).padding(.horizontal, 18).padding(.vertical, 5)
             }
         }
+        .fileImporter(isPresented: $pickingFile, allowedContentTypes: InputDocument.types) { result in
+            do {
+                let url = try result.get()
+                let id = space.current.id
+                space.readingFile = true
+                Task {
+                    defer { space.readingFile = false }
+                    do {
+                        let file = try await InputDocument.read(url)
+                        if id == space.current.id { space.attachment = file }
+                    } catch { space.notice = error.localizedDescription }
+                }
+            } catch { space.notice = error.localizedDescription }
+        }
     }
 
     private var intro: some View {
@@ -75,7 +120,7 @@ struct Chat: View {
                 .padding(.bottom, 14)
             if ready {
                 idea("lightbulb", "Придумай три идеи для короткого видео")
-                idea("map", "Составь план поездки на выходные")
+                idea("doc.richtext", "Создай PDF с планом поездки на выходные")
                 idea("sparkles", "Объясни простыми словами, как работает ИИ")
             } else {
                 InstallCard(pack: .chat)

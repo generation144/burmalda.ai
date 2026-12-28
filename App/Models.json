@@ -101,6 +101,34 @@
       "path": "vocab.json",
       "url": "https://huggingface.co/apple/coreml-stable-diffusion-2-1-base-palettized/resolve/dca5f2fda9c5143c71aded72bbb4ce39f3c2cc9c/split_einsum_v2/compiled/vocab.json?download=true",
       "bytes": 862328
+    },
+    {
+      "path": "VAEEncoder.mlmodelc/analytics/coremldata.bin",
+      "url": "https://huggingface.co/apple/coreml-stable-diffusion-2-1-base-palettized/resolve/dca5f2fda9c5143c71aded72bbb4ce39f3c2cc9c/split_einsum_v2/compiled/VAEEncoder.mlmodelc/analytics/coremldata.bin?download=true",
+      "bytes": 207,
+      "sha256": "15f5816e1040cbb9124d5d3d9b17ea7cee1e32adda5322b45d992b072bfa352a"
+    },
+    {
+      "path": "VAEEncoder.mlmodelc/coremldata.bin",
+      "url": "https://huggingface.co/apple/coreml-stable-diffusion-2-1-base-palettized/resolve/dca5f2fda9c5143c71aded72bbb4ce39f3c2cc9c/split_einsum_v2/compiled/VAEEncoder.mlmodelc/coremldata.bin?download=true",
+      "bytes": 775,
+      "sha256": "a5fc14b860f094c7935a9df0edbd5f792eca65facc9f76fc1d16537ffe2e6405"
+    },
+    {
+      "path": "VAEEncoder.mlmodelc/metadata.json",
+      "url": "https://huggingface.co/apple/coreml-stable-diffusion-2-1-base-palettized/resolve/dca5f2fda9c5143c71aded72bbb4ce39f3c2cc9c/split_einsum_v2/compiled/VAEEncoder.mlmodelc/metadata.json?download=true",
+      "bytes": 2481
+    },
+    {
+      "path": "VAEEncoder.mlmodelc/model.mil",
+      "url": "https://huggingface.co/apple/coreml-stable-diffusion-2-1-base-palettized/resolve/dca5f2fda9c5143c71aded72bbb4ce39f3c2cc9c/split_einsum_v2/compiled/VAEEncoder.mlmodelc/model.mil?download=true",
+      "bytes": 139736
+    },
+    {
+      "path": "VAEEncoder.mlmodelc/weights/weight.bin",
+      "url": "https://huggingface.co/apple/coreml-stable-diffusion-2-1-base-palettized/resolve/dca5f2fda9c5143c71aded72bbb4ce39f3c2cc9c/split_einsum_v2/compiled/VAEEncoder.mlmodelc/weights/weight.bin?download=true",
+      "bytes": 68338112,
+      "sha256": "be8ea3259f6c51d5f5159b025fd907d5c0d5f244dbf8f9e40f34b22ab90b83bd"
     }
   ]
 }

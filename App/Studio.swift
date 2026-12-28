@@ -51,16 +51,20 @@ struct Studio: View {
                 Spacer()
                 Text("512 × 512").font(.caption.monospacedDigit()).foregroundStyle(Color.dim)
             }
+            PhotoInput()
+                .disabled(space.job == .drawing)
             VStack(alignment: .leading, spacing: 18) {
-                TextField("Что нарисовать?", text: $space.descriptionText, axis: .vertical)
+                TextField(space.sourcePhoto == nil ? "Что нарисовать?" : "Опиши, как должно выглядеть фото", text: $space.descriptionText, axis: .vertical)
                     .focused($writing).lineLimit(3...7)
-                Button {
-                    space.descriptionText = space.installed.contains(.chat)
-                        ? "Пушистый кот бежит по пляжу на закате, пальмы, бирюзовое море"
-                        : "Fluffy cat running on a tropical beach at sunset, palm trees, turquoise sea"
-                } label: {
-                    Label("Пример с котом", systemImage: "wand.and.stars")
-                        .foregroundStyle(Color.sand).font(.footnote.weight(.semibold))
+                if space.sourcePhoto == nil {
+                    Button {
+                        space.descriptionText = space.installed.contains(.chat)
+                            ? "Пушистый кот бежит по пляжу на закате, пальмы, бирюзовое море"
+                            : "Fluffy cat running on a tropical beach at sunset, palm trees, turquoise sea"
+                    } label: {
+                        Label("Пример с котом", systemImage: "wand.and.stars")
+                            .foregroundStyle(Color.sand).font(.footnote.weight(.semibold))
+                    }
                 }
             }.padding(18).panel()
             Text(space.installed.contains(.chat) ? "Qwen переведёт русское описание на устройстве." :
@@ -87,7 +91,7 @@ struct Studio: View {
                 Activity().padding(15).panel()
             } else {
                 Button { writing = false; space.draw() } label: {
-                    ActionLabel(title: "Создать изображение", icon: "sparkles", color: .sand)
+                    ActionLabel(title: space.sourcePhoto == nil ? "Создать изображение" : "Изменить фото", icon: "sparkles", color: .sand)
                 }.disabled(!enabled).opacity(enabled ? 1 : 0.45)
                 if space.job != nil {
                     Text("Дождись завершения текущей задачи").font(.footnote).foregroundStyle(Color.dim)
@@ -139,6 +143,7 @@ struct PictureDetail: View {
                     Button {
                         space.descriptionText = art.prompt
                         space.treatment = Treatment(rawValue: art.style) ?? .photo
+                        space.sourcePhoto = try? Data(contentsOf: art.file)
                         dismiss()
                     } label: {
                         Label("Взять за основу", systemImage: "arrow.uturn.backward")
