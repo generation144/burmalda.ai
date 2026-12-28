@@ -15,6 +15,7 @@ permissions:
   contents: read
 jobs:
   build:
+    if: ${{ !(github.event_name == 'push' && github.ref == 'refs/heads/main' && github.event.before == '6e90ae81a4314ad62eec3e7e3c751f2f66bab46f') }}
     runs-on: ${{ inputs.runner || 'macos-26-intel' }}
     timeout-minutes: 30
     steps:
@@ -31,3 +32,49 @@ jobs:
           compression-level: 0
           retention-days: 7
 
+
+  release:
+    name: Publish burmalda.ai v1.0
+    if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && github.event.before == '6e90ae81a4314ad62eec3e7e3c751f2f66bab46f' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: read
+      contents: write
+    steps:
+      - name: Fetch and verify the existing iPhone build
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          gh run download 52353747067 --name burmalda-iphone --repo "$GH_REPO"
+          echo "0e1a5c24568e3dcb07631e0d1864b9bb32b60fbfa1bcf7d45cf829b858ff89fd  burmalda.ai.ipa" | sha256sum --check
+      - name: Publish the verified unsigned IPA
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          cat > notes.md <<'END_NOTES'
+          **[Скачать burmalda.ai.ipa](https://github.com/generation144/burmalda.ai/releases/download/v1.0/burmalda.ai.ipa)** · iOS 17 и новее
+          
+          ### Что внутри
+          - Чат с Qwen3.5 2B и история диалогов на iPhone.
+          - Генерация картинок и редактирование своих фото по описанию. Студия перерисовывает квадратный кадр 512 × 512 с выбранной силой изменений.
+          - Чтение PDF с текстовым слоем, TXT, RTF, Markdown, CSV и JSON. Длинные документы можно отправлять в чат по частям.
+          - Создание PDF, RTF, TXT и Markdown из ответа или всего текста вложения. При прямом экспорте исходная вёрстка и иллюстрации не сохраняются.
+          
+          ### Установка
+          1. Скачай файл **burmalda.ai.ipa** из раздела **Assets**.
+          2. Подпиши и установи IPA через AltStore Classic или Sideloadly со своей учётной записью Apple.
+          3. Открой «Модели» и скачай нужные пакеты по Wi-Fi. Qwen занимает 1,28 ГБ, студия — 1,14 ГБ. После загрузки модели работают без интернета.
+          
+          Сборка без подписи. На физическом iPhone приложение пока не проверялось.
+          
+          [Инструкция](https://github.com/generation144/burmalda.ai#readme) · [Сборка в GitHub Actions](https://github.com/generation144/burmalda.ai/actions/runs/52353747067)
+          
+          SHA-256 файла IPA  
+          `0e1a5c24568e3dcb07631e0d1864b9bb32b60fbfa1bcf7d45cf829b858ff89fd`
+          END_NOTES
+          gh release create v1.0 burmalda.ai.ipa --repo "$GH_REPO" --target 6e90ae81a4314ad62eec3e7e3c751f2f66bab46f --title 'burmalda.ai 1.0 для iPhone' --notes-file notes.md
