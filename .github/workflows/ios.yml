@@ -15,7 +15,7 @@ permissions:
   contents: read
 jobs:
   build:
-    if: ${{ !(github.event_name == 'push' && github.ref == 'refs/heads/main' && github.event.before == '6e90ae81a4314ad62eec3e7e3c751f2f66bab46f') }}
+    if: ${{ !(github.event_name == 'push' && github.ref == 'refs/heads/main' && github.event.before == '2710d8198c4e8a4bd9fcedaf077710bdaf001a1f') }}
     runs-on: ${{ inputs.runner || 'macos-26-intel' }}
     timeout-minutes: 30
     steps:
@@ -35,7 +35,7 @@ jobs:
 
   release:
     name: Publish burmalda.ai v1.0
-    if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && github.event.before == '6e90ae81a4314ad62eec3e7e3c751f2f66bab46f' }}
+    if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && github.event.before == '2710d8198c4e8a4bd9fcedaf077710bdaf001a1f' }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
@@ -77,4 +77,4 @@ jobs:
           SHA-256 файла IPA  
           `0e1a5c24568e3dcb07631e0d1864b9bb32b60fbfa1bcf7d45cf829b858ff89fd`
           END_NOTES
-          gh release create v1.0 burmalda.ai.ipa --repo "$GH_REPO" --target 6e90ae81a4314ad62eec3e7e3c751f2f66bab46f --title 'burmalda.ai 1.0 для iPhone' --notes-file notes.md
+          gh release create v1.0 burmalda.ai.ipa --repo "$GH_REPO" --target "$GITHUB_SHA" --title 'burmalda.ai 1.0 для iPhone' --notes-file notes.md
